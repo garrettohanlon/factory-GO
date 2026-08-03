@@ -1011,6 +1011,11 @@ a {
 @media (max-width: 620px) { .wf-live, .wf-title-row .wf-search, .wf-owner { display:none; } .wf-kpis, .wf-change-grid, .policy-layout, .risk-layout, .red-layout, .exec-grid, .evidence-grid { grid-template-columns:1fr; } .wf-title-row { margin-bottom:25px; } .wf-screen h1 { font-size:34px; } .wf-bottom { padding:10px 16px; } .wf-bottom span:nth-child(2) { display:none; } .wf-feed, .exec-footer, .audit-timeline { flex-wrap:wrap; gap:10px; } .wf-actions { flex-wrap:wrap; } .wf-actions .wf-btn { flex:1; } }
 .wf-clickable { cursor:pointer; transition: border-color .18s, background .18s, transform .18s; }
 .wf-clickable:hover { border-color:#505866; background:#171b22; transform:translateY(-1px); }
+.wf-explicit { cursor:pointer; text-align:left; color:inherit; font:inherit; }
+button.wf-card, button.decision-card, button.decision-orb, button.chart-card { width:100%; }
+.wf-explicit:hover { border-color:#5a6370; background:#1a1e25; }
+.analysis-item.wf-explicit { width:100%; border:0; border-bottom:1px solid #252a32; border-radius:0; }
+.analysis-item.wf-explicit:last-child { border-bottom:0; }
 .workflow .wf-card, .workflow .risk-line, .workflow .analysis-item, .workflow .policy-list button, .workflow .red-list button, .workflow .decision-card, .workflow .decision-orb, .workflow .wf-kpis > div, .workflow .wf-kpis > button, .workflow .heat-line, .workflow .run-time, .workflow .confidence-ring, .workflow .period, .workflow .chart-card { cursor:pointer; }
 .workflow .wf-card:hover, .workflow .risk-line:hover, .workflow .analysis-item:hover, .workflow .policy-list button:hover, .workflow .red-list button:hover, .workflow .decision-card:hover, .workflow .decision-orb:hover, .workflow .wf-kpis > div:hover, .workflow .wf-kpis > button:hover, .workflow .heat-line:hover, .workflow .run-time:hover, .workflow .confidence-ring:hover, .workflow .period:hover, .workflow .chart-card:hover { border-color:#505866; }
 .wf-kpis > button { text-align:left; color:inherit; background:none; border:0; border-right:1px solid #272c35; cursor:pointer; }
