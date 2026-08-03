@@ -1009,3 +1009,26 @@ a {
 .wf-bottom { display:flex; justify-content:space-between; position:fixed; bottom:0; left:0; right:0; padding:12px 42px; border-top:1px solid #23262e; background:rgba(9,10,13,.9); color:#565e69; font:9px var(--mono); letter-spacing:.08em; z-index:4; } .wf-bottom b { color:var(--accent); }
 @media (max-width: 900px) { .wf-header { padding:0 18px; } .wf-steps { display:none; } .wf-screen { width:calc(100% - 36px); padding-top:35px; } .wf-kpis, .wf-change-grid, .policy-layout, .risk-layout, .red-layout, .exec-grid { grid-template-columns:1fr 1fr; } .evidence-grid { grid-template-columns:1fr 1fr; } .wf-table-head, .wf-row { grid-template-columns:1fr 1.2fr 1fr 28px; } .wf-table-head span:nth-child(4), .wf-table-head span:nth-child(5), .wf-row > span:nth-child(4), .wf-row > span:nth-child(5) { display:none; } }
 @media (max-width: 620px) { .wf-live, .wf-title-row .wf-search, .wf-owner { display:none; } .wf-kpis, .wf-change-grid, .policy-layout, .risk-layout, .red-layout, .exec-grid, .evidence-grid { grid-template-columns:1fr; } .wf-title-row { margin-bottom:25px; } .wf-screen h1 { font-size:34px; } .wf-bottom { padding:10px 16px; } .wf-bottom span:nth-child(2) { display:none; } .wf-feed, .exec-footer, .audit-timeline { flex-wrap:wrap; gap:10px; } .wf-actions { flex-wrap:wrap; } .wf-actions .wf-btn { flex:1; } }
+.wf-clickable { cursor:pointer; transition: border-color .18s, background .18s, transform .18s; }
+.wf-clickable:hover { border-color:#505866; background:#171b22; transform:translateY(-1px); }
+.workflow .wf-card, .workflow .risk-line, .workflow .analysis-item, .workflow .policy-list button, .workflow .red-list button, .workflow .decision-card, .workflow .decision-orb, .workflow .wf-kpis > div, .workflow .wf-kpis > button, .workflow .heat-line, .workflow .run-time, .workflow .confidence-ring, .workflow .period, .workflow .chart-card { cursor:pointer; }
+.workflow .wf-card:hover, .workflow .risk-line:hover, .workflow .analysis-item:hover, .workflow .policy-list button:hover, .workflow .red-list button:hover, .workflow .decision-card:hover, .workflow .decision-orb:hover, .workflow .wf-kpis > div:hover, .workflow .wf-kpis > button:hover, .workflow .heat-line:hover, .workflow .run-time:hover, .workflow .confidence-ring:hover, .workflow .period:hover, .workflow .chart-card:hover { border-color:#505866; }
+.wf-kpis > button { text-align:left; color:inherit; background:none; border:0; border-right:1px solid #272c35; cursor:pointer; }
+.wf-kpis > button:last-child { border-right:0; }
+.wf-kpis > button:hover { background:#191c23; }
+.wf-kpis.executive > button { padding:22px 24px; text-align:left; color:inherit; }
+.wf-kpis.executive > button:hover { background:#191c23; }
+.wf-kpis.executive > button strong { font-size:34px; }
+.heat-line { width:100%; border:0; background:none; text-align:left; cursor:pointer; }
+.wf-detail-backdrop { position:fixed; inset:0; z-index:20; display:flex; justify-content:flex-end; background:rgba(0,0,0,.55); backdrop-filter:blur(5px); animation:wfFade .18s ease both; }
+.wf-detail-panel { position:relative; width:min(430px, 92vw); height:100%; padding:74px 34px 34px; overflow:auto; background:#15181e; border-left:1px solid #3a414d; box-shadow:-20px 0 60px rgba(0,0,0,.28); animation:wfSlide .22s ease both; }
+.wf-detail-close { position:absolute; top:25px; right:28px; width:30px; height:30px; border:1px solid #3b424c; border-radius:50%; background:#20242b; color:#dfe2e5; font-size:20px; line-height:1; cursor:pointer; }
+.wf-detail-panel h2 { margin:18px 0 30px; font-size:28px; letter-spacing:-.04em; }
+.wf-detail-section { padding:19px 0; border-top:1px solid #2b313b; }
+.wf-detail-section span, .wf-detail-proof b { display:block; color:var(--accent); font:10px var(--mono); letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px; }
+.wf-detail-section p { color:#b3b9c1; font-size:14px; line-height:1.65; }
+.wf-detail-proof { padding:15px; margin:12px 0 26px; border:1px solid #343b46; border-radius:8px; background:#1a1e25; }
+.wf-detail-proof b { color:#7edda0; letter-spacing:.04em; margin-bottom:7px; }
+.wf-detail-proof span { color:#7f8894; font:11px var(--mono); }
+@keyframes wfFade { from { opacity:0; } to { opacity:1; } }
+@keyframes wfSlide { from { transform:translateX(24px); opacity:0; } to { transform:none; opacity:1; } }

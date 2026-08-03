@@ -51,6 +51,34 @@ function Button({ children, onClick, secondary = false, disabled = false }) {
   return <button disabled={disabled} className={secondary ? "wf-btn secondary" : "wf-btn"} onClick={onClick}>{children}</button>;
 }
 
+const SURFACE_DETAILS = {
+  Security: ["Security risk", "The likelihood that this change introduces an exploitable vulnerability, unauthorized access path, or secret exposure.", "Passes at 2/10 because the diff contains no new network boundary, credentials, injection sink, or permission change. Static analysis and adversarial probes found no issue."],
+  Compliance: ["Compliance risk", "The likelihood that the change conflicts with an applicable regulatory or internal control.", "Passes at 3/10 because the change is mapped to SR 11-7, SOC 2, PCI DSS, and Fair Lending. No unmapped control was found."],
+  Operational: ["Operational risk", "The chance that the change causes service degradation, data loss, rollback difficulty, or an unplanned outage.", "Passes at 1/10 because the cache has a bounded TTL, a rollback path, and no schema migration."],
+  "Bias & fairness": ["Bias and fairness risk", "The chance that a decisioning change produces materially different outcomes for protected or underserved groups.", "Flagged at 7/10 because the synthetic Fair Lending simulation found a 2.8% approval-rate delta for non-traditional income sources. Model Risk owns the required regression."],
+  "Race-based Lending Bias": ["Race-based lending bias test", "An adversarial simulation that checks whether the changed decision path produces disparate outcomes across race-linked proxy groups.", "WARNING: the 2.8% approval-rate delta exceeded the review threshold. It is not proof of discrimination, but it requires human review before deployment."],
+  "RISK PROFILE": ["Risk profile", "A summary of the security, compliance, operational, and fairness risks detected in a change.", "Three categories pass at low risk. Bias is elevated and is the only material condition on this deployment."],
+  "DECISION SIGNALS": ["Decision signals", "The individual automated facts that support the overall governance recommendation.", "Code intent, security, and privacy checks pass. Fair lending is the only signal requiring a targeted human-owned regression."],
+  "CHANGE VOLUME / DECISION": ["Change volume", "The daily volume of governed changes grouped by their deployment decision.", "Most changes are auto-approved because routine controls are evaluated continuously. Escalated and blocked changes remain visible for accountability."],
+  "RISK BY REPOSITORY": ["Repository risk", "The highest observed governance risk across changes to a repository.", "Repository risk is recalculated as new changes arrive and is routed to code owners and compliance owners when it crosses a threshold."],
+  "Evidence package": ["Evidence package", "A durable, replayable record of the change, controls, decisions, and accountable humans.", "The package contains the diff, business justification, policy citations, red-team traces, linked ticket, commit, timestamps, and required approvals."],
+  "Business justification": ["Business justification", "The reason the change exists and the measurable outcome it is intended to create.", "The stated objective is a 32% latency reduction for 120,000 daily mortgage requests. Compliance Droid compares this claim to the actual diff."],
+  "CHANGE CONTEXT": ["Change context", "The metadata needed to understand where a change will run and who owns it.", "Commit, production environment, region, and Linear ticket are linked so the evidence can be replayed and audited."],
+  "FILES CHANGED": ["Code diff", "The exact code and files evaluated by the governance engine.", "The cache path is the relevant behavior change. The diff is preserved alongside policy matches and red-team traces."],
+  "Policy match confidence": ["Policy match confidence", "The confidence that the policy graph selected every control relevant to this change.", "96% confidence comes from repository metadata, changed code paths, service ownership, data classification, and the active banking policy pack."],
+  "TEST DETAIL": ["Red-team test detail", "A replayable adversarial test result for the selected harm category.", "Inputs, model version, expected outcome, and observed outcome are retained so the result can be reproduced."],
+  "REQUIRED ACTION": ["Required action", "The smallest remaining control step needed before this change can deploy autonomously.", "Run Fair Lending Regression. Model Risk owns the check, and deployment continues automatically if it passes."],
+};
+
+function DetailPanel({ detail, onClose }) {
+  if (!detail) return null;
+  return <div className="wf-detail-backdrop" onClick={onClose}><aside className="wf-detail-panel" onClick={(event) => event.stopPropagation()}><button className="wf-detail-close" onClick={onClose}>×</button><div className="wf-kicker">Compliance Droid explanation</div><h2>{detail[0]}</h2><div className="wf-detail-section"><span>Definition</span><p>{detail[1]}</p></div><div className="wf-detail-section"><span>Why it passes or is flagged</span><p>{detail[2]}</p></div><div className="wf-detail-proof"><b>Evidence available</b><span>Policy citation · test trace · accountable owner</span></div><Button onClick={onClose}>Close explanation</Button></aside></div>;
+}
+
+function surfaceDetail(key) {
+  return SURFACE_DETAILS[key] || [key, "A governance signal evaluated against the active enterprise policy set.", "The result is recorded with its evidence, status, and accountable owner. Clicked surfaces always retain a replayable evidence trail."];
+}
+
 function Queue({ onSelect }) {
   return <section className="wf-screen">
     <div className="wf-kicker">Engineering workspace / governance queue</div>
@@ -114,7 +142,24 @@ function Executive() {
 export default function Workflow() {
   const [screen, setScreen] = useState(0);
   const [pr, setPr] = useState(PRS[0]);
+  const [detail, setDetail] = useState(null);
   const next = () => setScreen((v) => Math.min(8, v + 1));
+  const explainSurface = (event) => {
+    const target = event.target.closest(".wf-card, .risk-line, .analysis-item, .policy-list button, .red-list button, .decision-card, .decision-orb, .wf-kpis > div, .wf-kpis > button, .heat-line, .run-time, .confidence-ring, .period, .chart-card");
+    if (!target || target.closest(".wf-btn, .wf-row, .wf-steps, .wf-detail-panel, a")) return;
+    if (target.classList.contains("wf-card") && target.querySelector("button")) return;
+    const key = target.classList.contains("risk-line") ? target.querySelector("span")?.textContent.trim()
+      : target.classList.contains("analysis-item") || target.matches(".policy-list button, .red-list button") ? target.querySelector("b")?.textContent.trim()
+      : target.classList.contains("decision-card") ? "REQUIRED ACTION"
+      : target.classList.contains("decision-orb") ? "Governance score"
+      : target.classList.contains("confidence-ring") ? "Policy match confidence"
+      : target.classList.contains("run-time") ? "TEST DETAIL"
+      : target.classList.contains("heat-line") ? "RISK BY REPOSITORY"
+      : target.querySelector(".card-label")?.textContent.replace("click to explain", "").trim()
+        || target.querySelector("span:last-child")?.textContent.trim()
+        || "Governance signal";
+    setDetail(surfaceDetail(key));
+  };
   const view = useMemo(() => {
     if (screen === 0) return <Queue onSelect={(selected) => { setPr(selected); setScreen(1); }} />;
     if (screen === 1) return <Change pr={pr} next={() => setScreen(2)} />;
@@ -126,5 +171,5 @@ export default function Workflow() {
     if (screen === 7) return <Decision next={next} />;
     return <Executive />;
   }, [screen, pr]);
-  return <main className="workflow"><Header screen={screen} setScreen={setScreen} />{view}<div className="wf-bottom"><span>COMPLIANCE DROID <b>·</b> FACTORY</span><span>Demo mode · Synthetic banking data</span><span>{String(screen + 1).padStart(2, "0")} / 09</span></div></main>;
+  return <main className="workflow" onClick={explainSurface}><Header screen={screen} setScreen={setScreen} />{view}<div className="wf-bottom"><span>COMPLIANCE DROID <b>·</b> FACTORY</span><span>Demo mode · Synthetic banking data</span><span>{String(screen + 1).padStart(2, "0")} / 09</span></div><DetailPanel detail={detail} onClose={() => setDetail(null)} /></main>;
 }
