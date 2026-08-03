@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compliance Droid — Product Proposal (Raw Documentation)</title>
+<style>
+  :root {
+    --ink: #17171b;
+    --ink-2: #3c3c46;
+    --dim: #6b6b78;
+    --faint: #9a9aa6;
+    --line: #e4e4ea;
+    --line-strong: #d0d0d8;
+    --bg: #ffffff;
+    --bg-soft: #f7f7f9;
+    --accent: #d8541f;
+    --accent-soft: #fdf0ea;
+    --pass: #1f8a4c;
+    --flag: #b7791f;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.62;
+    font-size: 16px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 28px 96px; }
+  header.doc {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 26px;
+    margin-bottom: 8px;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  .sub { font-size: 19px; color: var(--ink-2); margin: 0 0 22px; max-width: 62ch; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--dim);
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  h2 {
+    font-size: 25px;
+    letter-spacing: -0.01em;
+    margin: 52px 0 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  h2 .n { font-family: var(--mono); font-size: 15px; color: var(--accent); margin-right: 12px; }
+  h3 { font-size: 18px; margin: 30px 0 6px; letter-spacing: -0.01em; }
+  h4 { font-size: 15px; margin: 20px 0 4px; }
+  p { margin: 10px 0; color: var(--ink-2); }
+  strong { color: var(--ink); }
+  ul, ol { margin: 10px 0; padding-left: 22px; color: var(--ink-2); }
+  li { margin: 7px 0; }
+  li strong { color: var(--ink); }
+  a { color: var(--accent); }
+
+  .lede { font-size: 18px; color: var(--ink); }
+
+  .callout {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  .callout p { margin: 4px 0; color: var(--ink-2); }
+  .callout .lab {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .note-soft {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 14.5px;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  td { color: var(--ink-2); }
+  td strong { color: var(--ink); }
+
+  .toc {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 30px 0 10px;
+  }
+  .toc h2 { border: 0; margin: 0 0 8px; padding: 0; font-size: 15px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .toc ol { columns: 2; column-gap: 34px; padding-left: 20px; }
+  .toc a { text-decoration: none; color: var(--ink-2); }
+  .toc a:hover { color: var(--accent); }
+
+  code, .mono { font-family: var(--mono); font-size: 13.5px; background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; }
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    padding: 1px 7px;
+    margin-left: 6px;
+  }
+  .pass { color: var(--pass); font-weight: 600; }
+  .flag { color: var(--flag); font-weight: 600; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 16px 0; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .box .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+
+  footer.doc { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+  @media (max-width: 640px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .toc ol { columns: 1; }
+    h1 { font-size: 32px; }
+  }
+  @media print {
+    .wrap { max-width: none; padding: 0 12px; }
+    h2 { page-break-after: avoid; }
+    table, .callout, .box { page-break-inside: avoid; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc">
+    <p class="kicker">Product proposal &middot; Raw documentation</p>
+    <h1>Compliance Droid</h1>
+    <p class="sub">The governance layer that lets autonomous coding agents ship in regulated industries. A product, and the key that unlocks Factory's hardest, highest-value accounts.</p>
+    <div class="meta">
+      <span>Author: Garrett O'Hanlon</span>
+      <span>Version: 1.0</span>
+      <span>Live deck: <a href="https://factory-compliance-droid.vercel.app">factory-compliance-droid.vercel.app</a></span>
+      <span>Live demo: <a href="https://factory-compliance-droid.vercel.app/demo">/demo</a></span>
+      <span>Source: <a href="https://github.com/garrettohanlon/factory-GO">github.com/garrettohanlon/factory-GO</a></span>
+    </div>
+  </header>
+
+  <div class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#summary">Executive summary</a></li>
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#why-now">Why now</a></li>
+      <li><a href="#who">Who it is for and the value</a></li>
+      <li><a href="#what">What it does</a></li>
+      <li><a href="#workflow">How it works in the SDLC</a></li>
+      <li><a href="#demo">Demo walkthrough</a></li>
+      <li><a href="#why-factory">Why Factory, not a startup</a></li>
+      <li><a href="#gtm">Go-to-market</a></li>
+      <li><a href="#competition">Competitive positioning</a></li>
+      <li><a href="#risks">Risks and mitigations</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#metrics">Success metrics</a></li>
+      <li><a href="#appendix-slides">Appendix A: Full slide copy</a></li>
+      <li><a href="#appendix-build">Appendix B: Build and design notes</a></li>
+      <li><a href="#appendix-questions">Appendix C: Open questions</a></li>
+    </ol>
+  </div>
+
+  <div class="note-soft">
+    <strong>How to read this document.</strong> This is the raw source material behind the proposal, written so the Factory team can absorb the full argument and rebuild any part of it (deck, demo, or product spec) without needing the original author in the room. Figures framed as illustrative (for example the "$0" and "2026" framing on the title slide) are rhetorical, not sourced data. They are called out where they appear.
+  </div>
+
+  <h2 id="summary"><span class="n">00</span>Executive summary</h2>
+  <p class="lede">Factory taught droids to write production code. In regulated industries, they still cannot ship it.</p>
+  <p>Autonomous coding agents now produce merge-ready production code. In banks, insurers, hospitals, and government, every change and every AI behavior must be governed: change control, audit trails, model risk, fair-lending and bias checks, SOC 2, PCI, red teaming. That governance is still manual, human, and after-the-fact. It assumes a person is accountable for, and can review, every single change. At agent speed, that assumption breaks.</p>
+  <p>The <strong>Compliance Droid</strong> is a governance layer that sits inside the software development lifecycle and runs on every change, human- or droid-authored. It maps each change to the control frameworks that apply, red-teams AI behavior by harm category, generates the audit artifacts auditors expect, and routes only the genuinely risky items to a human with a pre-built brief. It turns "we cannot let autonomous agents touch production" into "we can."</p>
+  <p>It is both a product and a go-to-market unlock. It makes Factory's own droids deployable in regulated shops, which is the single largest blocker to Factory's expansion into its highest-value accounts. One build sells the rest of the platform.</p>
+
+  <h2 id="problem"><span class="n">01</span>The problem</h2>
+  <p>Three facts collide.</p>
+  <ul>
+    <li><strong>Agents now write real production code.</strong> The volume of AI-authored change is rising fast and will keep rising.</li>
+    <li><strong>Regulated enterprises govern every change.</strong> Change control, audit trails, model risk management (for banks, US Federal Reserve guidance SR 11-7), fair-lending law (ECOA and Regulation B), bias and fairness testing, SOC 2, PCI-DSS, and formal red teaming of AI behavior.</li>
+    <li><strong>That governance is manual and after-the-fact.</strong> It was designed for human-speed engineering, where a named person authors each change, a named person reviews it, and audit evidence is assembled by hand, often in a scramble before an exam.</li>
+  </ul>
+  <div class="callout">
+    <div class="lab">The double bind</div>
+    <p>The industries with the most to gain from coding agents (regulated, legacy-heavy, understaffed on modernization) are the ones that can least adopt them. Compliance was a speed bump at human speed. At agent speed it becomes the wall. The faster droids write, the larger the governance backlog grows, until the safe answer is simply "do not let the agent merge."</p>
+  </div>
+  <p><strong>This is observed, not theorized.</strong> Building and operating an autonomous sales agent inside a Fortune-500 regulated lender, deployment repeatedly gated on red teaming and fair-lending review, not on whether the code worked. Trust was the bottleneck, every time. The engineering was ready long before the governance was.</p>
+
+  <h2 id="why-now"><span class="n">02</span>Why now</h2>
+  <p>Four forces converged in the last year.</p>
+  <table>
+    <thead><tr><th style="width:26%">Force</th><th>What changed</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Capability crossed the line</strong></td><td>Agents began producing production-grade, merge-ready code in 2025 to 2026. The input volume that governance must handle is now real and growing.</td></tr>
+      <tr><td><strong>Regulation is arriving</strong></td><td>EU AI Act high-risk obligations are phasing in. US model-risk guidance and state-level AI and lending laws are tightening. "Show me the audit trail for the AI" is becoming a hard gate, not a nice-to-have.</td></tr>
+      <tr><td><strong>Manual review broke</strong></td><td>AI-generated change already exceeds what human reviewers and compliance teams can inspect line by line. The only scalable answer is an agent that governs the agents.</td></tr>
+      <tr><td><strong>Enterprises are stalled</strong></td><td>They run droid pilots, then freeze at the step of "deploy autonomously in production" specifically on governance and trust. That stall is the market.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <div class="lab">The timing thesis</div>
+    <p>Coding agents removed the writing bottleneck this year. Governance is the exposed new one. Whoever owns the trust layer owns regulated software.</p>
+  </div>
+
+  <h2 id="who"><span class="n">03</span>Who it is for and the value</h2>
+  <h3>Buyer and users</h3>
+  <table>
+    <thead><tr><th style="width:26%">Role</th><th>Who</th><th>What they get</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Economic buyer</strong></td><td>CISO, Head of Engineering Governance, Model Risk lead, or Chief Compliance Officer.</td><td>A defensible way to say yes to autonomous agents in production.</td></tr>
+      <tr><td><strong>Primary user</strong></td><td>Compliance reviewers and engineering leads.</td><td>A cleared queue. The droid handles the routine 95%, so humans only see what actually needs judgment.</td></tr>
+      <tr><td><strong>Platform owner</strong></td><td>The team rolling out Factory droids internally.</td><td>The control plane that lets them expand droid usage without expanding risk.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Sequencing of verticals:</strong> finance and lending first (deepest regulation, clearest ROI, and where the author's expertise sits), then insurance, healthcare, and government.</p>
+  <h3>The value</h3>
+  <ul>
+    <li><strong>Unlocks adoption.</strong> Turns a hard no from risk and security into a yes. Without it, the coding droids stay in pilot.</li>
+    <li><strong>Continuous audit-readiness.</strong> Audit-evidence prep moves from a multi-week fire drill before each exam to a continuous, always-current artifact set.</li>
+    <li><strong>Lower regulatory risk.</strong> Every change carries a complete, consistent control-mapping and accountability record.</li>
+    <li><strong>Reviewer leverage.</strong> Human reviewers stop rubber-stamping volume and start spending time only on genuine risk.</li>
+  </ul>
+  <div class="callout">
+    <div class="lab">The unlock for Factory</div>
+    <p>This product sells the rest of the platform. It is the yes from risk, security, and procurement that unblocks every other droid. One product, one go-to-market wedge, into the accounts everyone else cannot enter.</p>
+  </div>
+
+  <h2 id="what"><span class="n">04</span>What it does</h2>
+  <p>A droid that governs every change, human- or droid-authored, as part of the authoring loop. Five capabilities.</p>
+
+  <h3>1. Policy-as-code control mapping</h3>
+  <p>Maps each change to the control frameworks that apply and checks it. Frameworks are expressed as code and versioned, so the mapping is testable and auditable rather than a static spreadsheet. Examples of controls in scope: change management (SR 11-7), fair lending (ECOA and Regulation B), PCI-DSS boundaries, SOC 2 change-management criteria, internal data-residency and data-handling policy.</p>
+
+  <h3>2. Continuous red teaming</h3>
+  <p>For changes that alter AI or agent behavior, the droid auto-runs adversarial tests across harm categories before merge. The category taxonomy generalizes from real regulated-lending practice: <strong>financial harm, regulatory harm, bias and fairness, reputational harm</strong>. Each category returns a severity, and elevated categories drive escalation.</p>
+
+  <h3>3. Audit artifact generation</h3>
+  <p>Produces the change justification, risk assessment, control-mapping result, and evidence package in the format auditors and examiners expect. This is generated continuously, per change, rather than reconstructed under deadline. The artifact is the durable output regulators read from.</p>
+
+  <h3>4. Human-in-the-loop escalation</h3>
+  <p>Routes only genuinely risky changes to a person, with a pre-built brief that states what was flagged, why it matters, the likely benign explanation, and the specific decision requested. Everything else flows straight through. The default is flow, with exceptions raised, not the reverse.</p>
+
+  <h3>5. Accountability record</h3>
+  <p>Creates the who-is-accountable-and-why layer regulators require, automatically, on every change: who authored it (which droid, delegated by which human), what governed it, which human signed off on anything material, and an immutable log written to the compliance system of record.</p>
+
+  <div class="callout">
+    <div class="lab">Design principle</div>
+    <p><strong>Native, not bolted on.</strong> The Compliance Droid works because it sits where the code is written. Factory already orchestrates the droids and owns the SDLC. Governance becomes part of the authoring loop, not a gate bolted on after it. Bolting compliance on after the fact is exactly the broken status quo this replaces.</p>
+  </div>
+
+  <h2 id="workflow"><span class="n">05</span>How it works in the SDLC</h2>
+  <p>The end-to-end flow for a single change:</p>
+  <ol>
+    <li>A droid (or a human) opens a change (a pull request) against a governed repository.</li>
+    <li>The Compliance Droid triggers automatically. It classifies the change (does it touch AI behavior, regulated data, or a controlled system) and selects the applicable policy set.</li>
+    <li>It runs control checks and, where relevant, the red-team suite. Results stream in as they complete.</li>
+    <li>It generates the audit artifact and the accountability record from the results.</li>
+    <li>If everything clears, the change is cleared to merge with a complete evidence trail and no human touch.</li>
+    <li>If anything material is flagged, that single item is routed to the accountable human with a brief. The rest of the change is not held hostage to the one flag.</li>
+    <li>The human decision (approve with note, or request changes) is written back to the immutable record, and the change proceeds or returns to the author.</li>
+  </ol>
+
+  <h2 id="demo"><span class="n">06</span>Demo walkthrough</h2>
+  <p>The interactive demo (at <a href="https://factory-compliance-droid.vercel.app/demo">/demo</a>) shows one screen: a real review, governed in real time. It is intentionally concrete so a non-technical buyer understands it in seconds.</p>
+  <p><strong>Scenario.</strong> A Code Droid opens pull request #482 against <code>acme-lending/sales-agent</code> on branch <code>agent/decline-v3</code>. The change updates an AI sales agent's decline-handling logic, and adds a line that varies message tone by inferred income band. That one line is what the governance catches.</p>
+  <p><strong>What the screen shows, left to right:</strong></p>
+  <ul>
+    <li><strong>Change under review.</strong> Files changed and a diff snippet, with a plain-language summary of intent.</li>
+    <li><strong>Control framework checks.</strong> Six controls run and reveal one at a time: change control <span class="pass">pass</span> (SR 11-7), fair lending <span class="pass">pass</span> (ECOA / Reg B), PCI-DSS boundary <span class="pass">pass</span>, change-management evidence <span class="pass">pass</span> (SOC 2 CC8.1), bias and fairness eval <span class="flag">flag</span> (Model Risk), data residency <span class="pass">pass</span>.</li>
+    <li><strong>Automated red team by harm category.</strong> Financial, regulatory, and reputational come back low. Bias and fairness comes back elevated. 240 adversarial prompts across four categories in seconds.</li>
+    <li><strong>Generated audit artifact.</strong> Change ID, author, frameworks, count auto-cleared, the one flag, the evidence bundle, and status.</li>
+    <li><strong>Escalation card.</strong> The single flagged item, routed to Model Risk on-call with a brief and an SLA. Two actions: approve with note, or request changes. Choosing one writes the decision to the record.</li>
+    <li><strong>Accountability record.</strong> Authored by the droid, delegated by a human, governed by the Compliance Droid, accountable human named, immutable log written.</li>
+  </ul>
+  <p><strong>The point the demo makes:</strong> five controls cleared with no human touch, one real risk surfaced to the right person with everything they need, and a complete audit trail generated for free. That is the whole thesis in ten seconds.</p>
+
+  <h2 id="why-factory"><span class="n">07</span>Why Factory, not a startup</h2>
+  <ul>
+    <li><strong>Native advantage.</strong> It only works from inside the authoring loop. Factory already sits in the SDLC and orchestrates the droids. A standalone tool would be bolting compliance on after the fact, which is the exact status quo that fails.</li>
+    <li><strong>Product and go-to-market in one build.</strong> It makes Factory's own droids deployable in regulated shops. That is a rare combination: the feature and the sales unlock are the same artifact.</li>
+    <li><strong>Compounding data.</strong> Every governed change teaches the control models what real risk looks like in a given shop. That corpus is hard for a point tool to replicate and gets stickier over time.</li>
+    <li><strong>Positioning fit.</strong> Factory already leans enterprise-grade and trust-first. This is the sharp tip of that spear.</li>
+  </ul>
+
+  <h2 id="gtm"><span class="n">08</span>Go-to-market</h2>
+  <h3>The wedge</h3>
+  <p>Lead with the Compliance Droid as the thing that lets a regulated enterprise pilot autonomous droids at all. It is the answer to the risk, security, and procurement objection that otherwise stops the deal. The wedge is not "buy governance," it is "this is how you get to use the agents you already want."</p>
+  <h3>Land and expand</h3>
+  <ul>
+    <li><strong>Land</strong> in one regulated banking account, on one high-value repo or product line, as the control plane for a droid pilot.</li>
+    <li><strong>Expand</strong> as it becomes the system of record for engineering governance across the org. Every additional droid and repo it governs makes it stickier and pulls more of the platform in behind it.</li>
+  </ul>
+  <h3>Pricing direction (for discussion)</h3>
+  <p>Governance is a control-plane product, so per-seat pricing understates its value. Candidate models: priced per governed repository or per governed droid, or as a platform tier that gates autonomous merge. The value anchor is the cost of a failed audit or a fair-lending finding, not the cost of a reviewer's hour.</p>
+
+  <h2 id="competition"><span class="n">09</span>Competitive positioning</h2>
+  <table>
+    <thead><tr><th style="width:32%">Category</th><th>Why it does not solve this</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Coding agents (Cursor, Devin, and Factory's own droids)</strong></td><td>They optimize writing code. They do not govern whether the code is safe and compliant to ship. This product is complementary and makes them deployable.</td></tr>
+      <tr><td><strong>Traditional GRC platforms</strong></td><td>Built for periodic, document-based compliance and human workflows. Not native to the code, not real-time, not built for agent-speed volume.</td></tr>
+      <tr><td><strong>Code scanners and SAST/DAST</strong></td><td>Find security and quality defects. They do not map changes to regulatory frameworks, red-team AI behavior, or produce audit and accountability artifacts.</td></tr>
+      <tr><td><strong>Manual review and internal red teams</strong></td><td>The status quo. Accurate but does not scale to agent-authored volume, and produces inconsistent, hard-to-audit evidence.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>The defensible position:</strong> the only governance layer that is native to the authoring loop, real-time, agent-aware, and audit-artifact-generating. Sitting where Factory already sits is the moat.</p>
+
+  <h2 id="risks"><span class="n">10</span>Risks and mitigations</h2>
+  <table>
+    <thead><tr><th style="width:40%">Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Regulatory mapping is deep and vertical-specific.</strong> It cannot be fully generic on day one.</td><td>Wedge on banking and lending first, where regulation is deepest and the expertise already exists. Expand vertical by vertical with partners and codified policy packs.</td></tr>
+      <tr><td><strong>Trusting an agent to do governance is itself a trust problem.</strong> The recursion is real.</td><td>It augments the accountable human and generates evidence. It does not replace the accountable party and does not auto-approve high-risk change. Full transparency into every check.</td></tr>
+      <tr><td><strong>A false "compliant" is dangerous.</strong> A wrong pass is worse than a missed flag.</td><td>Raise the floor, do not claim to be the ceiling. Human accountable on anything material. Conservative defaults: when uncertain, escalate.</td></tr>
+      <tr><td><strong>Liability and legal exposure.</strong> Who is responsible when the droid clears something it should not have.</td><td>Position as an assistive control that produces evidence and preserves a named human owner. The product strengthens accountability, it does not absorb it.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="roadmap"><span class="n">11</span>Roadmap</h2>
+  <table>
+    <thead><tr><th style="width:18%">Stage</th><th style="width:30%">Scope</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td><strong>v1 &middot; Now</strong></td><td>Change-level governance</td><td>Per-change control checks, red teaming, audit artifacts, and escalation. Land in one regulated banking account on one product line.</td></tr>
+      <tr><td><strong>v2 &middot; Next</strong></td><td>Fleet-level governance</td><td>Policy across every droid in the org. Continuous compliance posture, drift detection, and board-ready reporting.</td></tr>
+      <tr><td><strong>v3 &middot; Vision</strong></td><td>The trust system of record</td><td>The layer regulators and auditors read from directly. Factory becomes the safe default for regulated software.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="metrics"><span class="n">12</span>Success metrics</h2>
+  <ul>
+    <li><strong>Adoption unlock:</strong> number of regulated accounts that move a droid from pilot to autonomous production because governance is in place.</li>
+    <li><strong>Auto-clear rate:</strong> share of changes cleared with no human touch (higher is better, as long as escalation precision holds).</li>
+    <li><strong>Escalation precision:</strong> share of escalated items a human agrees were worth escalating (guards against alert fatigue).</li>
+    <li><strong>Audit-prep time:</strong> time to produce an exam-ready evidence package (target: continuous, near zero).</li>
+    <li><strong>Coverage:</strong> share of changes in a governed org that pass through the droid.</li>
+    <li><strong>Platform pull-through:</strong> additional Factory droids and repos adopted after the Compliance Droid lands.</li>
+  </ul>
+
+  <h2 id="appendix-slides"><span class="n">A</span>Appendix A: Full slide copy</h2>
+  <p>The seven-slide deck, verbatim, so Factory can reproduce it in any tool.</p>
+
+  <h4>Slide 1 — Title</h4>
+  <p>Eyebrow: A product proposal for Factory. Title: Compliance Droid. Subtitle: The governance layer that lets autonomous coding agents ship in regulated industries. It is a product, and it is the key that unlocks Factory's hardest, highest-value accounts. Three framing stats (illustrative): "$0" of autonomous-agent value a bank can capture today, the code is ready and governance is the blocker; "2026", the year AI-authored change outpaced human review; and the author line, built and operated an autonomous agent inside a Fortune-500 regulated lender.</p>
+
+  <h4>Slide 2 — The problem</h4>
+  <p>Headline: Droids can write the code. In a regulated shop, they still cannot ship it. Points: agents now write merge-ready production code; every change in a regulated shop is governed (change control, audit trails, SR 11-7, fair-lending, bias, SOC 2, PCI, red teaming); that governance is manual, human, and after-the-fact. The double bind: the industries with the most to gain can least adopt. Seen firsthand: deployment gated on red teaming and fair-lending, not on code.</p>
+
+  <h4>Slide 3 — Why now</h4>
+  <p>Headline: Four forces just converged. Force 01 capability crossed the line. Force 02 regulation is arriving. Force 03 manual review broke. Force 04 enterprises are stalled. Timing thesis: coding agents removed the writing bottleneck this year, governance is the exposed new one, whoever owns the trust layer owns regulated software.</p>
+
+  <h4>Slide 4 — Who it is for and the value</h4>
+  <p>Headline: The buyer who is stuck, and the value that unsticks them. Economic buyer: CISO, Head of Engineering Governance, Model Risk, or Chief Compliance Officer, finance first. User: the compliance reviewer, engineering lead, and platform team, queue cleared not added to. Value: turns cannot into can, audit prep from fire drill to continuous. The unlock for Factory: this product sells the rest of the platform.</p>
+
+  <h4>Slide 5 — What it does</h4>
+  <p>Headline: A droid that governs every change, human- or droid-authored. Five steps: policy-as-code mapping; continuous red teaming; audit artifact generation; human-in-the-loop escalation; accountability record. Note: native, not bolted on.</p>
+
+  <h4>Slide 6 — Why Factory, wedge, and risks</h4>
+  <p>Headline: Why this is a Factory product, not a startup. Points: native advantage; product and go-to-market at once; land and expand. Risks named first: regulatory mapping is deep and vertical-specific (wedge on banking); trusting an agent to govern is itself a trust problem (augments the human); a false compliant is dangerous (raise the floor, human accountable).</p>
+
+  <h4>Slide 7 — Roadmap and the ask</h4>
+  <p>Headline: v1 governs the change, v2 governs the whole agent fleet. v1 now: change-level governance. v2 next: fleet-level governance. v3 vision: the trust system of record. Call to action: see the live demo.</p>
+
+  <h2 id="appendix-build"><span class="n">B</span>Appendix B: Build and design notes</h2>
+  <p>For anyone reproducing the artifacts.</p>
+  <ul>
+    <li><strong>Stack:</strong> Next.js 15 (App Router), React 19, plain CSS. No Tailwind or component libraries, so there is nothing to break at build time. Deployed on Vercel.</li>
+    <li><strong>Routes:</strong> <code>/</code> is the interactive deck (arrow-key and dot navigation), <code>/demo</code> is the live governance console, <code>/print</code> stacks all slides as 16:9 pages for PDF export.</li>
+    <li><strong>Shared content:</strong> slide copy lives in a single module so the deck, the print route, and the PDF never drift.</li>
+    <li><strong>PDF:</strong> rendered from the production build with headless Chrome at 1280x720 per page. Dev mode injects CSS via JavaScript, which headless print does not pick up, so the PDF must be rendered against a production server.</li>
+    <li><strong>Design system:</strong> one dark theme for the app, one warm accent (orange). In the demo, green means pass, amber means flag, red means fail, and everything else is greyscale so the signal colors carry all the meaning.</li>
+  </ul>
+
+  <h2 id="appendix-questions"><span class="n">C</span>Appendix C: Open questions</h2>
+  <ul>
+    <li>Which regulated vertical does Factory want to wedge on first, and does existing customer demand point somewhere other than banking?</li>
+    <li>Build the control-framework packs in-house, or partner with compliance and legal specialists for the regulatory mapping?</li>
+    <li>How much autonomy is acceptable at launch: assistive-only (always a human on material change), or auto-merge for low-risk categories once trust is established?</li>
+    <li>What is the right pricing anchor: per governed repo, per governed droid, or a platform tier that gates autonomous merge?</li>
+    <li>How does the accountability record integrate with each customer's existing system of record (GRC platform, ticketing, immutable log store)?</li>
+  </ul>
+
+  <footer class="doc">
+    Compliance Droid &middot; Product proposal &middot; Garrett O'Hanlon &middot; Live: factory-compliance-droid.vercel.app
+  </footer>
+
+</div>
+</body>
+</html>
