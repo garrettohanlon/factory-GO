@@ -41,6 +41,17 @@ git push -u origin main
 
 No external dependencies, no API keys, no database. Static-friendly and fast.
 
+## Export the deck to PDF
+
+The deck also renders as a print-friendly route at `/print` (all seven slides stacked as 16:9 pages). To produce `compliance-droid-deck.pdf`:
+
+```bash
+npm run build
+npx next start -p 3100
+npm install --no-save puppeteer-core
+node scripts/render-pdf.mjs
+```
+
 ## Stack
 
 Next.js 15 (App Router), React 19, plain CSS. No Tailwind or component libraries, so nothing to break at build time.
