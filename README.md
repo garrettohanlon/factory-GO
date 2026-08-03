@@ -1,5 +1,14 @@
 # Compliance Droid
 
+Factory product proposal and live demo for Garrett O'Hanlon.
+
+## Published project
+
+- GitHub: https://github.com/garrettohanlon/Factory-GO-R1
+- Demo: https://factory-compliance-droid.vercel.app/demo
+- Deck: https://factory-compliance-droid.vercel.app/
+- Print view: https://factory-compliance-droid.vercel.app/print
+
 A product proposal for Factory, presented as a live Next.js app.
 
 - `/` is the 7-slide deck. Navigate with the left and right arrow keys, or the dots at the bottom.
@@ -19,10 +28,10 @@ Open http://localhost:3000 for the deck and http://localhost:3000/demo for the c
 ## Push to GitHub
 
 ```bash
-git init
 git add -A
 git commit -m "Compliance Droid: Factory product proposal"
-gh repo create compliance-droid --public --source=. --push
+git remote add target git@github.com:garrettohanlon/Factory-GO-R1.git
+git push -u target main
 ```
 
 If you do not use the GitHub CLI, create an empty repo on github.com and then:
