@@ -79,8 +79,8 @@ const SLIDES = [
             speed it is the wall.
           </div>
           <div className="note" style={{ marginTop: 16 }}>
-            <b>Lived at Rocket.</b> Building an autonomous sales agent inside a
-            top-5 mortgage lender, deployment gated on red teaming and
+            <b>Seen firsthand.</b> Building an autonomous sales agent inside a
+            Fortune-500 regulated lender, deployment gated on red teaming and
             fair-lending, not on code. Trust was the bottleneck, every time.
           </div>
         </div>

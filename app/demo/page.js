@@ -125,7 +125,7 @@ export default function Demo() {
             base <b>main</b>
           </span>
           <span>
-            repo <b>rocket/sales-agent</b>
+            repo <b>acme-lending/sales-agent</b>
           </span>
           <span>
             +64 <span style={{ color: "var(--pass)" }}>additions</span> &middot;
