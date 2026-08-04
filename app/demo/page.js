@@ -1,5 +1,5 @@
-import ProductApp from "./product";
+import EnterpriseProduct from "./enterprise-product";
 
 export default function Demo() {
-  return <ProductApp />;
+  return <EnterpriseProduct />;
 }
