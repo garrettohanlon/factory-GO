@@ -1,5 +1,5 @@
-import Workflow from "./workflow";
+import ProductApp from "./product";
 
 export default function Demo() {
-  return <Workflow />;
+  return <ProductApp />;
 }
