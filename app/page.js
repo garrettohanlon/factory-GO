@@ -7,7 +7,7 @@
 // Left/Right arrows (or the dots) move between slides.
 // ============================================================
 import { useState, useEffect, useCallback } from "react";
-import { SLIDES } from "./slides";
+import { EXECUTIVE_SLIDES as SLIDES } from "./executive-slides";
 
 export default function Deck() {
   const [i, setI] = useState(0);

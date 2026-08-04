@@ -11,8 +11,8 @@ Factory product proposal and live demo for Garrett O'Hanlon.
 
 A product proposal for Factory, presented as a live Next.js app.
 
-- `/` is the 7-slide deck. Navigate with the left and right arrow keys, or the dots at the bottom.
-- `/demo` is the live Compliance Droid review console. A Code Droid has opened a PR against an AI sales agent; the droid runs its control checks in real time, red-teams the change by harm category, generates the audit artifact, and routes the one risky item to a human.
+- `/` is the 13-slide executive product narrative. Navigate with the left and right arrow keys, or the dots at the bottom.
+- `/demo` is the live Compliance Droid review console. It walks from an engineering queue through policy mapping, pass/fail investigations, red-team tests, evidence, decisioning, and executive posture.
 
 The pitch in one line: Factory taught droids to write production code, but in regulated industries they still cannot ship it. The Compliance Droid is the governance layer that lets autonomous agents operate inside a bank, insurer, or hospital, and it is the key that unlocks Factory's hardest, highest-value accounts.
 

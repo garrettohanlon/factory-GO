@@ -2,7 +2,7 @@
 // with hard page breaks, so a headless-Chrome print produces a clean
 // 7-page PDF. Server component, no interactivity. Slide content is
 // imported from ../slides so it never drifts from the live deck.
-import { SLIDES } from "../slides";
+import { EXECUTIVE_SLIDES as SLIDES } from "../executive-slides";
 
 export const metadata = {
   title: "Compliance Droid — deck (print)",
